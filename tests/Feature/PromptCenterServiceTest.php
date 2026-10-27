@@ -59,4 +59,18 @@ class PromptCenterServiceTest extends TestCase
         $this->assertSame($second->id, $service->getDefault("articles")?->id);
         $this->assertSame(["First", "Second"], $service->getByCategory("articles")->pluck("name")->all());
     }
+
+    public function test_delete_route_removes_only_the_selected_template(): void
+    {
+        $this->withoutMiddleware();
+        $category = PromptCategory::create(['name' => 'Articles', 'slug' => 'articles', 'sort_order' => 1]);
+        $first = PromptTemplate::create(['prompt_category_id' => $category->id, 'name' => 'First', 'slug' => 'first', 'body' => 'First prompt']);
+        $second = PromptTemplate::create(['prompt_category_id' => $category->id, 'name' => 'Second', 'slug' => 'second', 'body' => 'Second prompt']);
+        $logs = Mockery::mock(SystemLogService::class);
+        $logs->shouldReceive('log')->once()->andReturn(new SystemLog);
+        $this->app->instance(SystemLogService::class, $logs);
+        $this->deleteJson(route('prompt-center.delete', $first->id))->assertOk()->assertJsonPath('success', true);
+        $this->assertNull($first->fresh());
+        $this->assertNotNull($second->fresh());
+    }
 }

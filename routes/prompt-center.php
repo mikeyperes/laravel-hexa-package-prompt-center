@@ -9,7 +9,7 @@ Route::middleware(['web', 'auth', 'locked', 'system_lock', 'two_factor', 'role']
     Route::post('/prompt-center', [PromptCenterController::class, 'store'])->name('prompt-center.store');
     Route::get('/prompt-center/{id}/edit', [PromptCenterController::class, 'edit'])->name('prompt-center.edit');
     Route::put('/prompt-center/{id}', [PromptCenterController::class, 'update'])->name('prompt-center.update');
-    Route::delete('/prompt-center/{id}', [PromptCenterController::class, 'delete'])->name('prompt-center.delete');
+    Route::delete('/prompt-center/{id}', [PromptCenterController::class, 'destroy'])->name('prompt-center.delete');
     Route::post('/prompt-center/{id}/set-default', [PromptCenterController::class, 'setDefault'])->name('prompt-center.set-default');
 
     Route::get('/prompt-center/settings', [SettingsController::class, 'index'])->name('prompt-center.settings');

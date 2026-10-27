@@ -1,5 +1,6 @@
 {
     "name": "hexawebsystems/laravel-hexa-package-prompt-center",
+    "version": "2.1.8",
     "description": "Prompt Center — AI prompt management with categories and templates",
     "type": "library",
     "license": "MIT",
