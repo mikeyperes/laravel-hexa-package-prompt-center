@@ -1,5 +1,6 @@
 # Changelog
 
-## 2.1.8 (2026-10-26 EST)
+## 2.1.8 - 2026-10-26
+- Fixed: Deleting a prompt did not work. It now removes the chosen prompt and leaves the others (PROMPT-CENTER-BUG-001).
 
-- Route template deletion to the existing destroy action while preserving the public route name and middleware.
+Earlier release history is available in Git.
